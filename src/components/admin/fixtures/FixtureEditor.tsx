@@ -6,7 +6,7 @@ import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { z } from 'zod';
 import { format } from 'date-fns';
 import { supabase } from '@/integrations/supabase/client';
@@ -44,7 +44,7 @@ const FixtureEditor: React.FC<FixtureEditorProps> = ({ fixtureId, onSave, onCanc
   const [venues, setVenues] = useState<string[]>([]);
 
   const form = useForm<FixtureFormValues>({
-    resolver: zodResolver(fixtureSchema),
+    resolver: zodResolver(fixtureSchema) as Resolver<FixtureFormValues>,
     defaultValues: {
       date: format(new Date(), 'yyyy-MM-dd'),
       time: '15:00',

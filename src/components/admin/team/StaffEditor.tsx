@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
@@ -32,7 +32,7 @@ const StaffEditor: React.FC<StaffEditorProps> = ({ staff, onSave, onCancel }) =>
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   const form = useForm<StaffFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema) as Resolver<StaffFormValues>,
     defaultValues: {
       name: staff?.name || '',
       position: staff?.position || '',

@@ -22,7 +22,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { toast } from '@/hooks/use-toast';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -60,7 +60,7 @@ type SiteConfigValues = z.infer<typeof siteConfigSchema>;
 const SiteConfiguration = () => {
   // Setup form with validation
   const form = useForm<SiteConfigValues>({
-    resolver: zodResolver(siteConfigSchema),
+    resolver: zodResolver(siteConfigSchema) as Resolver<SiteConfigValues>,
     defaultValues: {
       clubName: "Banks o' Dee FC",
       clubAddress: "Spain Park, Aberdeen",

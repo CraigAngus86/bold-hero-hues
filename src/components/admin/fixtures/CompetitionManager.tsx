@@ -8,7 +8,7 @@ import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from '
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Plus, Edit, Trash2, Trophy, Loader2, Check } from 'lucide-react';
 import { toast } from 'sonner';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { supabase } from '@/integrations/supabase/client';
@@ -41,7 +41,7 @@ export const CompetitionManager: React.FC = () => {
 
   // Initialize form
   const form = useForm<CompetitionFormValues>({
-    resolver: zodResolver(competitionFormSchema),
+    resolver: zodResolver(competitionFormSchema) as Resolver<CompetitionFormValues>,
     defaultValues: {
       name: '',
       season: seasons[0],

@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { Button } from '@/components/ui/button';
@@ -33,7 +33,7 @@ const PlayerEditor: React.FC<PlayerEditorProps> = ({ player, onSave, onCancel })
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   const form = useForm<PlayerFormValues>({
-    resolver: zodResolver(formSchema),
+    resolver: zodResolver(formSchema) as Resolver<PlayerFormValues>,
     defaultValues: {
       name: player?.name || '',
       position: player?.position || '',

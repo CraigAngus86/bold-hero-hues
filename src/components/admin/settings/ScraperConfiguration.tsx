@@ -41,7 +41,7 @@ import {
   ClipboardCheck
 } from 'lucide-react';
 import { toast } from '@/hooks/use-toast';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 
@@ -127,7 +127,7 @@ const ScraperConfiguration = () => {
   
   // Setup form with validation
   const form = useForm<ScraperConfigValues>({
-    resolver: zodResolver(scraperConfigSchema),
+    resolver: zodResolver(scraperConfigSchema) as Resolver<ScraperConfigValues>,
     defaultValues: {
       isAutomatic: true,
       frequency: 'daily',

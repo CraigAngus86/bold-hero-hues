@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { Form, FormField, FormItem, FormLabel, FormControl, FormMessage } from '@/components/ui/form';
 import { Plus, Edit, Trash2, Loader2, Check } from 'lucide-react';
 import { toast } from 'sonner';
-import { useForm } from 'react-hook-form';
+import { useForm, type Resolver } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { supabase } from '@/integrations/supabase/client';
@@ -40,7 +40,7 @@ export const VenueManager: React.FC = () => {
 
   // Initialize form
   const form = useForm<VenueFormValues>({
-    resolver: zodResolver(venueFormSchema),
+    resolver: zodResolver(venueFormSchema) as Resolver<VenueFormValues>,
     defaultValues: {
       name: '',
       address: '',
